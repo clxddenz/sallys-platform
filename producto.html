@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Producto - Sally's Beauty Supply</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <span>Envío gratis en compras mayores a $50 | Productos profesionales de belleza</span>
+    </div>
+    <nav class="nav">
+      <a href="index.html" class="logo">SALLY'S <span>BEAUTY</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="admin.html">Admin</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="search-box">
+          <input type="text" placeholder="Buscar productos...">
+          <button class="search-btn">🔍</button>
+        </div>
+        <button class="cart-btn" id="cartBtn">
+          🛒
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+    </nav>
+  </header>
+
+  <main class="product-detail">
+    <div class="container">
+      <a href="catalogo.html" class="back-btn">← Volver al Catálogo</a>
+      <div class="product-detail-grid" id="productDetail"></div>
+      
+      <section style="margin-top: 80px;">
+        <div class="section-header">
+          <h2>Productos Relacionados</h2>
+        </div>
+        <div class="products-grid" id="relatedGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">SALLY'S <span>BEAUTY</span></div>
+          <p>Tu tienda de belleza con los mejores productos profesionales.</p>
+          <div class="social-links">
+            <a href="#">📘</a>
+            <a href="#">📷</a>
+            <a href="#">🎵</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Categorías</h4>
+          <ul>
+            <li><a href="catalogo.html?cat=unas">Uñas</a></li>
+            <li><a href="catalogo.html?cat=cabello">Cabello</a></li>
+            <li><a href="catalogo.html?cat=maquillaje">Maquillaje</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Información</h4>
+          <ul>
+            <li><a href="#">Sobre Nosotros</a></li>
+            <li><a href="#">Envíos</a></li>
+            <li><a href="#">Devoluciones</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="#">📍 Dirección del Local</a></li>
+            <li><a href="#">📞 (503) 6443-2543</a></li>
+            <li><a href="#">✉️ kokos.beauty.supply.sv@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Sally's Beauty Supply. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2>🛒 Mi Carrito</h2>
+      <button class="close-cart" id="closeCart">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn">Finalizar Compra</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    let allProducts = [];
+    let categories = [];
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const [productsData, categoriesData] = await Promise.all([
+        fetch('data/products.json').then(r => r.json()),
+        fetch('data/categories.json').then(r => r.json())
+      ]);
+
+      allProducts = productsData.products;
+      categories = categoriesData.categories;
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const productId = parseInt(urlParams.get('id'));
+      const product = allProducts.find(p => p.id === productId);
+
+      if (!product) {
+        document.getElementById('productDetail').innerHTML = '<p style="grid-column: 1/-1; text-align: center; font-size: 1.3rem; padding: 60px 0;">Producto no encontrado</p>';
+        return;
+      }
+
+      renderProductDetail(product);
+      renderRelated(product);
+    });
+
+    function renderProductDetail(product) {
+      const catName = categories.find(c => c.id === product.category)?.name || product.category;
+      let stockStatus = '';
+      let stockClass = '';
+      if (product.stock === 0) {
+        stockStatus = 'Agotado';
+        stockClass = 'out-stock';
+      } else if (product.stock <= 10) {
+        stockStatus = `¡Solo quedan ${product.stock}!`;
+        stockClass = 'low-stock';
+      } else {
+        stockStatus = `En stock (${product.stock} disponibles)`;
+        stockClass = 'in-stock';
+      }
+
+      document.getElementById('productDetail').innerHTML = `
+        <div class="product-detail-image">
+          <img src="${product.image}" alt="${product.name}">
+        </div>
+        <div class="product-detail-info">
+          <span class="product-category">${catName}</span>
+          <h1>${product.name}</h1>
+          <div class="product-rating">
+            <span class="stars">${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5 - Math.floor(product.rating))}</span>
+            <span class="rating-count">(${product.rating} valoración)</span>
+          </div>
+          <div class="product-price">$${product.price.toFixed(2)}</div>
+          <p class="product-description">${product.description}</p>
+          <p style="margin-bottom: 20px;"><span class="stock-badge ${stockClass}">${stockStatus}</span></p>
+          <div class="quantity-selector">
+            <label>Cantidad:</label>
+            <div class="quantity-controls">
+              <button onclick="changeQty(-1)">−</button>
+              <input type="number" id="qtyInput" value="1" min="1" max="${product.stock}">
+              <button onclick="changeQty(1)">+</button>
+            </div>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCartFromDetail(${product.id})" ${product.stock === 0 ? 'disabled' : ''}>
+            ${product.stock === 0 ? 'Producto Agotado' : '🛒 Agregar al Carrito'}
+          </button>
+        </div>
+      `;
+    }
+
+    function renderRelated(product) {
+      const related = allProducts.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
+      const grid = document.getElementById('relatedGrid');
+      if (!related.length) {
+        grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--gray);">No hay productos relacionados</p>';
+        return;
+      }
+      grid.innerHTML = related.map(p => createProductCard(p)).join('');
+    }
+
+    function createProductCard(product) {
+      const catName = categories.find(c => c.id === product.category)?.name || product.category;
+      let stockBadge = '';
+      if (product.stock === 0) stockBadge = '<span class="stock-badge out-stock">Agotado</span>';
+      else if (product.stock <= 10) stockBadge = '<span class="stock-badge low-stock">¡Últimos!</span>';
+      else stockBadge = '<span class="stock-badge in-stock">En stock</span>';
+
+      return `
+        <div class="product-card">
+          <a href="producto.html?id=${product.id}">
+            <div class="product-image">
+              <img src="${product.image}" alt="${product.name}" loading="lazy">
+              ${stockBadge}
+            </div>
+          </a>
+          <div class="product-info">
+            <span class="product-category">${catName}</span>
+            <a href="producto.html?id=${product.id}"><h3 class="product-name">${product.name}</h3></a>
+            <div class="product-rating">
+              <span class="stars">${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5 - Math.floor(product.rating))}</span>
+              <span class="rating-count">(${product.rating})</span>
+            </div>
+            <div class="product-price">$${product.price.toFixed(2)}</div>
+            <div class="product-actions">
+              <button class="btn-primary" onclick="addToCart(${product.id})" ${product.stock === 0 ? 'disabled' : ''}>
+                ${product.stock === 0 ? 'Agotado' : 'Agregar'}
+              </button>
+              <a href="producto.html?id=${product.id}" class="btn-secondary">👁️</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function changeQty(delta) {
+      const input = document.getElementById('qtyInput');
+      const max = parseInt(input.max);
+      let val = parseInt(input.value) + delta;
+      if (val < 1) val = 1;
+      if (val > max) val = max;
+      input.value = val;
+    }
+
+    function addToCartFromDetail(productId) {
+      const qty = parseInt(document.getElementById('qtyInput').value);
+      for (let i = 0; i < qty; i++) {
+        addToCart(productId, true);
+      }
+      showToast(`${qty} producto(s) agregado(s) al carrito`);
+    }
+  </script>
+</body>
+</html>

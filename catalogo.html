@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo - Sally's Beauty Supply</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <span>Envío gratis en compras mayores a $50 | Productos profesionales de belleza</span>
+    </div>
+    <nav class="nav">
+      <a href="index.html" class="logo">SALLY'S <span>BEAUTY</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="catalogo.html" class="active">Catálogo</a></li>
+        <li><a href="admin.html">Admin</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="search-box">
+          <input type="text" placeholder="Buscar productos..." id="searchInput">
+          <button class="search-btn">🔍</button>
+        </div>
+        <button class="cart-btn" id="cartBtn">
+          🛒
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+    </nav>
+  </header>
+
+  <main class="catalog">
+    <div class="container">
+      <div class="catalog-layout">
+        <aside class="sidebar">
+          <h3>Categorías</h3>
+          <div class="filter-group" id="categoryFilters"></div>
+          
+          <h3>Precio</h3>
+          <div class="filter-group">
+            <label><input type="checkbox" name="price" value="0-15"> Hasta $15</label>
+            <label><input type="checkbox" name="price" value="15-25"> $15 - $25</label>
+            <label><input type="checkbox" name="price" value="25-50"> $25 - $50</label>
+            <label><input type="checkbox" name="price" value="50-999"> Más de $50</label>
+          </div>
+
+          <h3>Disponibilidad</h3>
+          <div class="filter-group">
+            <label><input type="checkbox" id="inStockOnly"> Solo en stock</label>
+          </div>
+        </aside>
+
+        <div class="catalog-content">
+          <div class="catalog-header">
+            <h2 id="catalogTitle">Todos los Productos</h2>
+            <select id="sortSelect">
+              <option value="default">Ordenar por</option>
+              <option value="price-asc">Precio: Menor a Mayor</option>
+              <option value="price-desc">Precio: Mayor a Menor</option>
+              <option value="name-asc">Nombre: A-Z</option>
+              <option value="rating">Mejor Valorados</option>
+            </select>
+          </div>
+          <div class="products-grid" id="catalogGrid"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">SALLY'S <span>BEAUTY</span></div>
+          <p>Tu tienda de belleza con los mejores productos profesionales.</p>
+          <div class="social-links">
+            <a href="#">📘</a>
+            <a href="#">📷</a>
+            <a href="#">🎵</a>
+            <a href="#">📌</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Categorías</h4>
+          <ul>
+            <li><a href="catalogo.html?cat=unas">Uñas</a></li>
+            <li><a href="catalogo.html?cat=cabello">Cabello</a></li>
+            <li><a href="catalogo.html?cat=maquillaje">Maquillaje</a></li>
+            <li><a href="catalogo.html?cat=skincare">Skincare</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Información</h4>
+          <ul>
+            <li><a href="#">Sobre Nosotros</a></li>
+            <li><a href="#">Envíos</a></li>
+            <li><a href="#">Devoluciones</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="#">📍 Dirección del Local</a></li>
+            <li><a href="#">📞 (000) 000-0000</a></li>
+            <li><a href="#">✉️ info@sallysbeauty.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Sally's Beauty Supply. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2>🛒 Mi Carrito</h2>
+      <button class="close-cart" id="closeCart">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn">Finalizar Compra</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    let allProducts = [];
+    let categories = [];
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const [productsData, categoriesData] = await Promise.all([
+        fetch('data/products.json').then(r => r.json()),
+        fetch('data/categories.json').then(r => r.json())
+      ]);
+
+      allProducts = productsData.products;
+      categories = categoriesData.categories;
+
+      renderCategoryFilters(categories);
+      applyFilters();
+
+      document.getElementById('categoryFilters').addEventListener('change', applyFilters);
+      document.querySelectorAll('input[name="price"]').forEach(cb => cb.addEventListener('change', applyFilters));
+      document.getElementById('inStockOnly').addEventListener('change', applyFilters);
+      document.getElementById('sortSelect').addEventListener('change', applyFilters);
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase();
+        if (query.length >= 2) {
+          const filtered = allProducts.filter(p =>
+            p.name.toLowerCase().includes(query) ||
+            p.description.toLowerCase().includes(query)
+          );
+          renderProducts(filtered);
+        } else if (query.length === 0) {
+          applyFilters();
+        }
+      });
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const cat = urlParams.get('cat');
+      if (cat) {
+        document.querySelector(`input[name="category"][value="${cat}"]`).checked = true;
+        applyFilters();
+      }
+    });
+
+    function renderCategoryFilters(categories) {
+      const container = document.getElementById('categoryFilters');
+      container.innerHTML = categories.map(cat => `
+        <label><input type="checkbox" name="category" value="${cat.id}"> ${cat.icon} ${cat.name}</label>
+      `).join('');
+    }
+
+    function applyFilters() {
+      let filtered = [...allProducts];
+
+      const checkedCategories = [...document.querySelectorAll('input[name="category"]:checked')].map(cb => cb.value);
+      if (checkedCategories.length) {
+        filtered = filtered.filter(p => checkedCategories.includes(p.category));
+      }
+
+      const checkedPrices = [...document.querySelectorAll('input[name="price"]:checked')].map(cb => cb.value);
+      if (checkedPrices.length) {
+        filtered = filtered.filter(p => {
+          return checkedPrices.some(range => {
+            const [min, max] = range.split('-').map(Number);
+            return p.price >= min && p.price <= max;
+          });
+        });
+      }
+
+      if (document.getElementById('inStockOnly').checked) {
+        filtered = filtered.filter(p => p.stock > 0);
+      }
+
+      const sort = document.getElementById('sortSelect').value;
+      switch (sort) {
+        case 'price-asc': filtered.sort((a, b) => a.price - b.price); break;
+        case 'price-desc': filtered.sort((a, b) => b.price - a.price); break;
+        case 'name-asc': filtered.sort((a, b) => a.name.localeCompare(b.name)); break;
+        case 'rating': filtered.sort((a, b) => b.rating - a.rating); break;
+      }
+
+      const checkedCat = checkedCategories[0];
+      const title = checkedCat ? categories.find(c => c.id === checkedCat)?.name || 'Productos' : 'Todos los Productos';
+      document.getElementById('catalogTitle').textContent = `${title} (${filtered.length})`;
+
+      renderProducts(filtered);
+    }
+
+    function renderProducts(products) {
+      const grid = document.getElementById('catalogGrid');
+      if (!products.length) {
+        grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--gray); padding: 60px 0; font-size: 1.1rem;">No se encontraron productos con esos filtros</p>';
+        return;
+      }
+      grid.innerHTML = products.map(product => createProductCard(product)).join('');
+    }
+
+    function createProductCard(product) {
+      let stockBadge = '';
+      if (product.stock === 0) {
+        stockBadge = '<span class="stock-badge out-stock">Agotado</span>';
+      } else if (product.stock <= 10) {
+        stockBadge = '<span class="stock-badge low-stock">¡Últimos!</span>';
+      } else {
+        stockBadge = '<span class="stock-badge in-stock">En stock</span>';
+      }
+
+      const catName = categories.find(c => c.id === product.category)?.name || product.category;
+
+      return `
+        <div class="product-card">
+          <a href="producto.html?id=${product.id}">
+            <div class="product-image">
+              <img src="${product.image}" alt="${product.name}" loading="lazy">
+              ${product.featured ? '<span class="product-badge">Destacado</span>' : ''}
+              ${stockBadge}
+            </div>
+          </a>
+          <div class="product-info">
+            <span class="product-category">${catName}</span>
+            <a href="producto.html?id=${product.id}">
+              <h3 class="product-name">${product.name}</h3>
+            </a>
+            <div class="product-rating">
+              <span class="stars">${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5 - Math.floor(product.rating))}</span>
+              <span class="rating-count">(${product.rating})</span>
+            </div>
+            <div class="product-price">$${product.price.toFixed(2)}</div>
+            <div class="product-actions">
+              <button class="btn-primary" onclick="addToCart(${product.id})" ${product.stock === 0 ? 'disabled' : ''}>
+                ${product.stock === 0 ? 'Agotado' : 'Agregar al Carrito'}
+              </button>
+              <a href="producto.html?id=${product.id}" class="btn-secondary">👁️</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>

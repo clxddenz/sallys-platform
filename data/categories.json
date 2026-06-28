@@ -1,0 +1,46 @@
+{
+  "categories": [
+    {
+      "id": "unas",
+      "name": "Uñas",
+      "icon": "💅",
+      "description": "Todo para el cuidado y decoración de uñas",
+      "image": "https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400&h=300&fit=crop"
+    },
+    {
+      "id": "cabello",
+      "name": "Cabello",
+      "icon": "💇‍♀️",
+      "description": "Productos profesionales para el cabello",
+      "image": "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&h=300&fit=crop"
+    },
+    {
+      "id": "maquillaje",
+      "name": "Maquillaje",
+      "icon": "💄",
+      "description": "Cosméticos y accesorios de maquillaje",
+      "image": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=300&fit=crop"
+    },
+    {
+      "id": "skincare",
+      "name": "Skincare",
+      "icon": "✨",
+      "description": "Cuidado facial y corporal",
+      "image": "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=400&h=300&fit=crop"
+    },
+    {
+      "id": "accesorios",
+      "name": "Accesorios",
+      "icon": "🎀",
+      "description": "Herramientas y accesorios de belleza",
+      "image": "https://images.unsplash.com/photo-1583292650898-7d22cd27ca6f?w=400&h=300&fit=crop"
+    },
+    {
+      "id": "pestanas",
+      "name": "Pestañas y Cejas",
+      "icon": "👁️",
+      "description": "Extensiones, tinte y herramientas",
+      "image": "https://images.unsplash.com/photo-1583001916730-c7a5731f06f2?w=400&h=300&fit=crop"
+    }
+  ]
+}

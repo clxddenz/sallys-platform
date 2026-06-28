@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administración - Sally's Beauty Supply</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 30px;
+    }
+    .admin-tab {
+      padding: 12px 24px;
+      border-radius: 8px;
+      background: var(--gray-light);
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .admin-tab.active {
+      background: var(--pink);
+      color: var(--white);
+    }
+    .admin-tab:hover:not(.active) {
+      background: var(--pink-soft);
+    }
+    .add-product-form {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 30px;
+    }
+    .add-product-form h3 {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--pink);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-group label {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 12px 16px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--pink);
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+    .form-actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 12px;
+    }
+    .btn-add {
+      background: var(--pink);
+      color: var(--white);
+      padding: 12px 30px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .btn-add:hover {
+      background: var(--pink-dark);
+    }
+    .btn-cancel {
+      background: var(--gray-light);
+      color: var(--black);
+      padding: 12px 30px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .delete-btn {
+      background: #ef4444;
+      color: var(--white);
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .delete-btn:hover {
+      background: #dc2626;
+    }
+    .featured-toggle {
+      background: var(--gray-light);
+      color: var(--black);
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .featured-toggle.is-featured {
+      background: var(--pink);
+      color: var(--white);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-top">
+      <span>Panel de Administración - Sally's Beauty Supply</span>
+    </div>
+    <nav class="nav">
+      <a href="index.html" class="logo">SALLY'S <span>BEAUTY</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="admin.html" class="active">Admin</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="index.html" class="admin-link">← Volver a la Tienda</a>
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+    </nav>
+  </header>
+
+  <main class="admin">
+    <div class="container">
+      <div class="admin-header">
+        <h1>Panel de Administración</h1>
+      </div>
+
+      <div class="admin-stats" id="adminStats"></div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="showTab('products')">Productos</button>
+        <button class="admin-tab" onclick="showTab('add')">Agregar Producto</button>
+      </div>
+
+      <div id="productsTab">
+        <div class="admin-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Categoría</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Destacado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="addTab" style="display: none;">
+        <div class="add-product-form">
+          <h3>Nuevo Producto</h3>
+          <form id="addProductForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Nombre del Producto</label>
+                <input type="text" name="name" required placeholder="Ej: Esmalte Gel UV">
+              </div>
+              <div class="form-group">
+                <label>Precio ($)</label>
+                <input type="number" name="price" step="0.01" min="0" required placeholder="0.00">
+              </div>
+              <div class="form-group">
+                <label>Categoría</label>
+                <select name="category" required>
+                  <option value="">Seleccionar...</option>
+                  <option value="unas">Uñas</option>
+                  <option value="cabello">Cabello</option>
+                  <option value="maquillaje">Maquillaje</option>
+                  <option value="skincare">Skincare</option>
+                  <option value="accesorios">Accesorios</option>
+                  <option value="pestanas">Pestañas y Cejas</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Stock Inicial</label>
+                <input type="number" name="stock" min="0" required placeholder="0">
+              </div>
+              <div class="form-group" style="grid-column: 1 / -1;">
+                <label>URL de Imagen</label>
+                <input type="url" name="image" placeholder="https://...">
+              </div>
+              <div class="form-group" style="grid-column: 1 / -1;">
+                <label>Descripción</label>
+                <textarea name="description" required placeholder="Descripción del producto..."></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn-add">Agregar Producto</button>
+              <button type="button" class="btn-cancel" onclick="showTab('products')">Cancelar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 Sally's Beauty Supply. Panel de Administración.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/main.js"></script>
+  <script>
+    let allProducts = [];
+    let categories = [];
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const [productsData, categoriesData] = await Promise.all([
+        fetch('data/products.json').then(r => r.json()),
+        fetch('data/categories.json').then(r => r.json())
+      ]);
+
+      allProducts = productsData.products;
+      categories = categoriesData.categories;
+
+      renderStats();
+      renderAdminTable();
+    });
+
+    function renderStats() {
+      const totalProducts = allProducts.length;
+      const totalStock = allProducts.reduce((sum, p) => sum + p.stock, 0);
+      const lowStock = allProducts.filter(p => p.stock > 0 && p.stock <= 10).length;
+      const outOfStock = allProducts.filter(p => p.stock === 0).length;
+
+      document.getElementById('adminStats').innerHTML = `
+        <div class="stat-card">
+          <h3>Total Productos</h3>
+          <div class="value">${totalProducts}</div>
+        </div>
+        <div class="stat-card">
+          <h3>Stock Total</h3>
+          <div class="value">${totalStock}</div>
+        </div>
+        <div class="stat-card">
+          <h3>Stock Bajo</h3>
+          <div class="value" style="color: #f59e0b;">${lowStock}</div>
+        </div>
+        <div class="stat-card">
+          <h3>Agotados</h3>
+          <div class="value" style="color: #ef4444;">${outOfStock}</div>
+        </div>
+      `;
+    }
+
+    function renderAdminTable() {
+      const tbody = document.getElementById('adminTableBody');
+      tbody.innerHTML = allProducts.map(product => {
+        const catName = categories.find(c => c.id === product.category)?.name || product.category;
+        return `
+          <tr>
+            <td>
+              <div class="product-cell">
+                <img src="${product.image}" alt="${product.name}">
+                <span>${product.name}</span>
+              </div>
+            </td>
+            <td>${catName}</td>
+            <td>$${product.price.toFixed(2)}</td>
+            <td>
+              <input type="number" class="stock-input" value="${product.stock}" min="0" 
+                     onchange="updateStock(${product.id}, this.value)">
+            </td>
+            <td>
+              <button class="featured-toggle ${product.featured ? 'is-featured' : ''}" 
+                      onclick="toggleFeatured(${product.id})">
+                ${product.featured ? '⭐ Sí' : '☆ No'}
+              </button>
+            </td>
+            <td>
+              <button class="delete-btn" onclick="deleteProduct(${product.id})">Eliminar</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function updateStock(productId, newStock) {
+      const product = allProducts.find(p => p.id === productId);
+      if (product) {
+        product.stock = parseInt(newStock);
+        saveProducts();
+        renderStats();
+        showToast(`Stock actualizado para "${product.name}"`);
+      }
+    }
+
+    async function toggleFeatured(productId) {
+      const product = allProducts.find(p => p.id === productId);
+      if (product) {
+        product.featured = !product.featured;
+        saveProducts();
+        renderAdminTable();
+        showToast(product.featured ? `"${product.name}" marcado como destacado` : `"${product.name}" removido de destacados`);
+      }
+    }
+
+    async function deleteProduct(productId) {
+      if (confirm('¿Estás seguro de eliminar este producto?')) {
+        allProducts = allProducts.filter(p => p.id !== productId);
+        saveProducts();
+        renderAdminTable();
+        renderStats();
+        showToast('Producto eliminado');
+      }
+    }
+
+    async function saveProducts() {
+      try {
+        localStorage.setItem('sallys_products', JSON.stringify(allProducts));
+      } catch (e) {
+        console.error('Error saving:', e);
+      }
+    }
+
+    document.getElementById('addProductForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      
+      const maxId = allProducts.reduce((max, p) => Math.max(max, p.id), 0);
+      
+      const newProduct = {
+        id: maxId + 1,
+        name: formData.get('name'),
+        price: parseFloat(formData.get('price')),
+        category: formData.get('category'),
+        description: formData.get('description'),
+        image: formData.get('image') || 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=400&fit=crop',
+        stock: parseInt(formData.get('stock')),
+        featured: false,
+        rating: 4.5
+      };
+
+      allProducts.push(newProduct);
+      saveProducts();
+      renderAdminTable();
+      renderStats();
+      e.target.reset();
+      showTab('products');
+      showToast(`"${newProduct.name}" agregado exitosamente`);
+    });
+
+    function showTab(tab) {
+      document.getElementById('productsTab').style.display = tab === 'products' ? 'block' : 'none';
+      document.getElementById('addTab').style.display = tab === 'add' ? 'block' : 'none';
+      document.querySelectorAll('.admin-tab').forEach((t, i) => {
+        t.classList.toggle('active', (tab === 'products' && i === 0) || (tab === 'add' && i === 1));
+      });
+    }
+  </script>
+</body>
+</html>

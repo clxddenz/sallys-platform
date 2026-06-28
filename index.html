@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sally's Beauty Supply - Todo para tu Belleza</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="header-top">
+    </div>
+    <nav class="nav">
+      <a href="index.html" class="logo">SALLY'S <span>BEAUTY SUPPLY</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Inicio</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="admin.html">Admin</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="search-box">
+          <input type="text" placeholder="Buscar productos..." id="searchInput">
+          <button class="search-btn">🔍</button>
+        </div>
+        <button class="cart-btn" id="cartBtn">
+          🛒
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <h1>Tu Belleza, Nuestra <span>Pasión</span></h1>
+        <p>Descubrí los mejores productos profesionales para uñas, cabello, maquillaje y más. Todo lo que necesitás en un solo lugar.</p>
+        <a href="catalogo.html" class="hero-btn">Ver Catálogo</a>
+      </div>
+    </section>
+
+    <section class="categories">
+      <div class="container">
+        <div class="section-header">
+          <h2>Categorías</h2>
+          <p>Explorá nuestra selección de productos por categoría</p>
+        </div>
+        <div class="categories-grid" id="categoriesGrid"></div>
+      </div>
+    </section>
+
+    <section class="featured-products" style="background: var(--gray-light);">
+      <div class="container">
+        <div class="section-header">
+          <h2>Productos Destacados</h2>
+          <p>Los favoritos de nuestras clientas</p>
+        </div>
+        <div class="products-grid" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <section class="new-arrivals">
+      <div class="container">
+        <div class="section-header">
+          <h2>Todos los Productos</h2>
+          <p>Explorá nuestro catálogo completo</p>
+        </div>
+        <div class="products-grid" id="allProductsGrid"></div>
+        <div style="text-align: center; margin-top: 40px;">
+          <a href="catalogo.html" class="hero-btn">Ver Todo el Catálogo</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">SALLY'S <span>BEAUTY</span></div>
+          <p>Tu tienda de belleza con los mejores productos profesionales. Calidad garantizada y atención personalizada.</p>
+          <div class="social-links">
+            <a href="#">📘</a>
+            <a href="#">📷</a>
+            <a href="#">🎵</a>
+            <a href="#">📌</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Categorías</h4>
+          <ul>
+            <li><a href="catalogo.html?cat=unas">Uñas</a></li>
+            <li><a href="catalogo.html?cat=cabello">Cabello</a></li>
+            <li><a href="catalogo.html?cat=maquillaje">Maquillaje</a></li>
+            <li><a href="catalogo.html?cat=skincare">Skincare</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Información</h4>
+          <ul>
+            <li><a href="#">Sobre Nosotros</a></li>
+            <li><a href="#">Envíos</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="#">📍 Plaza Las Palmas, San Martin</a></li>
+            <li><a href="#">📞 (503) 6443-2543</a></li>
+            <li><a href="#">🕐 Lun-Sáb: 10am - 7pm</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Sally's Beauty Supply. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2>🛒 Mi Carrito</h2>
+      <button class="close-cart" id="closeCart">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn">Finalizar Compra</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const [productsData, categoriesData] = await Promise.all([
+        fetch('data/products.json').then(r => r.json()),
+        fetch('data/categories.json').then(r => r.json())
+      ]);
+
+      renderCategories(categoriesData.categories);
+      renderProducts(productsData.products.filter(p => p.featured), 'featuredGrid');
+      renderProducts(productsData.products.slice(0, 8), 'allProductsGrid');
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase();
+        if (query.length >= 2) {
+          const filtered = productsData.products.filter(p =>
+            p.name.toLowerCase().includes(query) ||
+            p.description.toLowerCase().includes(query)
+          );
+          renderProducts(filtered, 'allProductsGrid');
+        } else if (query.length === 0) {
+          renderProducts(productsData.products.slice(0, 8), 'allProductsGrid');
+        }
+      });
+    });
+
+    function renderCategories(categories) {
+      const grid = document.getElementById('categoriesGrid');
+      grid.innerHTML = categories.map(cat => `
+        <a href="catalogo.html?cat=${cat.id}" class="category-card">
+          <div class="category-icon">${cat.icon}</div>
+          <h3>${cat.name}</h3>
+          <p>${cat.description}</p>
+        </a>
+      `).join('');
+    }
+
+    function renderProducts(products, containerId) {
+      const grid = document.getElementById(containerId);
+      if (!products.length) {
+        grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--gray); padding: 40px;">No se encontraron productos</p>';
+        return;
+      }
+      grid.innerHTML = products.map(product => createProductCard(product)).join('');
+    }
+
+    function createProductCard(product) {
+      let stockBadge = '';
+      if (product.stock === 0) {
+        stockBadge = '<span class="stock-badge out-stock">Agotado</span>';
+      } else if (product.stock <= 10) {
+        stockBadge = '<span class="stock-badge low-stock">¡Últimos!</span>';
+      } else {
+        stockBadge = '<span class="stock-badge in-stock">En stock</span>';
+      }
+
+      return `
+        <div class="product-card">
+          <a href="producto.html?id=${product.id}">
+            <div class="product-image">
+              <img src="${product.image}" alt="${product.name}" loading="lazy">
+              ${product.featured ? '<span class="product-badge">Destacado</span>' : ''}
+              ${stockBadge}
+            </div>
+          </a>
+          <div class="product-info">
+            <span class="product-category">${getCategoryName(product.category)}</span>
+            <a href="producto.html?id=${product.id}">
+              <h3 class="product-name">${product.name}</h3>
+            </a>
+            <div class="product-rating">
+              <span class="stars">${'★'.repeat(Math.floor(product.rating))}${'☆'.repeat(5 - Math.floor(product.rating))}</span>
+              <span class="rating-count">(${product.rating})</span>
+            </div>
+            <div class="product-price">$${product.price.toFixed(2)}</div>
+            <div class="product-actions">
+              <button class="btn-primary" onclick="addToCart(${product.id})" ${product.stock === 0 ? 'disabled' : ''}>
+                ${product.stock === 0 ? 'Agotado' : 'Agregar al Carrito'}
+              </button>
+              <a href="producto.html?id=${product.id}" class="btn-secondary">👁️</a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function getCategoryName(catId) {
+      const names = { unas: 'Uñas', cabello: 'Cabello', maquillaje: 'Maquillaje', skincare: 'Skincare', accesorios: 'Accesorios', pestanas: 'Pestañas y Cejas' };
+      return names[catId] || catId;
+    }
+  </script>
+</body>
+</html>

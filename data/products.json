@@ -1,0 +1,203 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Esmalte Gel UV Premium",
+      "price": 12.99,
+      "category": "unas",
+      "description": "Esmalte en gel de larga duración con secado UV. Disponible en más de 50 colores vibrantes.",
+      "image": "https://images.unsplash.com/photo-1604654894610-df63bc536371?w=400&h=400&fit=crop",
+      "stock": 45,
+      "featured": true,
+      "rating": 4.8
+    },
+    {
+      "id": 2,
+      "name": "Set de Limas Profesional",
+      "price": 8.50,
+      "category": "unas",
+      "description": "Set de 12 limas de diferentes grosores para manicure profesional.",
+      "image": "https://images.unsplash.com/photo-1610992015732-2449b0ae9e54?w=400&h=400&fit=crop",
+      "stock": 30,
+      "featured": false,
+      "rating": 4.5
+    },
+    {
+      "id": 3,
+      "name": "Kit Decoración Uñas 3D",
+      "price": 15.99,
+      "category": "unas",
+      "description": "Kit completo con piedras, stickers, glitter y accesorios para decoración de uñas.",
+      "image": "https://images.unsplash.com/photo-1632345031435-8727f68979a3?w=400&h=400&fit=crop",
+      "stock": 22,
+      "featured": true,
+      "rating": 4.7
+    },
+    {
+      "id": 4,
+      "name": "Lámpara UV/LED 48W",
+      "price": 35.00,
+      "category": "unas",
+      "description": "Lámpara profesional de secado rápido para uñas en gel. Compatible con todos los geles.",
+      "image": "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=400&h=400&fit=crop",
+      "stock": 12,
+      "featured": true,
+      "rating": 4.9
+    },
+    {
+      "id": 5,
+      "name": "Shampoo Reparador Keratina",
+      "price": 18.99,
+      "category": "cabello",
+      "description": "Shampoo con keratina brasileña que repara y fortalece el cabello dañado.",
+      "image": "https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?w=400&h=400&fit=crop",
+      "stock": 38,
+      "featured": true,
+      "rating": 4.6
+    },
+    {
+      "id": 6,
+      "name": "Mascarilla Hidratante Capilar",
+      "price": 14.50,
+      "category": "cabello",
+      "description": "Tratamiento intensivo de hidratación con aceites naturales de argán y coco.",
+      "image": "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&h=400&fit=crop",
+      "stock": 25,
+      "featured": false,
+      "rating": 4.4
+    },
+    {
+      "id": 7,
+      "name": "Plancha Profesional Cerámica",
+      "price": 45.00,
+      "category": "cabello",
+      "description": "Plancha de cerámica con control de temperatura hasta 230°C para todo tipo de cabello.",
+      "image": "https://images.unsplash.com/photo-1560869713-7d42b9c97961?w=400&h=400&fit=crop",
+      "stock": 8,
+      "featured": true,
+      "rating": 4.8
+    },
+    {
+      "id": 8,
+      "name": "Set Brochas Maquillaje 12pz",
+      "price": 22.99,
+      "category": "maquillaje",
+      "description": "Set profesional de 12 brochas sintéticas de alta calidad con estuche elegante.",
+      "image": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=400&fit=crop",
+      "stock": 20,
+      "featured": true,
+      "rating": 4.7
+    },
+    {
+      "id": 9,
+      "name": "Paleta de Sombras Nude",
+      "price": 19.99,
+      "category": "maquillaje",
+      "description": "Paleta con 18 tonos nude mate y shimmer de alta pigmentación.",
+      "image": "https://images.unsplash.com/photo-1583292650898-7d22cd27ca6f?w=400&h=400&fit=crop",
+      "stock": 15,
+      "featured": false,
+      "rating": 4.5
+    },
+    {
+      "id": 10,
+      "name": "Base Larga Duración Matte",
+      "price": 16.50,
+      "category": "maquillaje",
+      "description": "Base de maquillaje con cobertura total y acabado matte de hasta 24 horas.",
+      "image": "https://images.unsplash.com/photo-1631214524020-7e18db9a8992?w=400&h=400&fit=crop",
+      "stock": 32,
+      "featured": false,
+      "rating": 4.3
+    },
+    {
+      "id": 11,
+      "name": "Sérum Vitamina C",
+      "price": 24.99,
+      "category": "skincare",
+      "description": "Sérum concentrado con vitamina C pura para iluminar y unificar el tono de piel.",
+      "image": "https://images.unsplash.com/photo-1620916566398-39f817f5e5c4?w=400&h=400&fit=crop",
+      "stock": 18,
+      "featured": true,
+      "rating": 4.9
+    },
+    {
+      "id": 12,
+      "name": "Crema Hidratante Facial SPF30",
+      "price": 21.00,
+      "category": "skincare",
+      "description": "Crema hidratante diaria con protección solar SPF30 y ácido hialurónico.",
+      "image": "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=400&h=400&fit=crop",
+      "stock": 27,
+      "featured": false,
+      "rating": 4.6
+    },
+    {
+      "id": 13,
+      "name": "Limpiador Facial Espumoso",
+      "price": 13.99,
+      "category": "skincare",
+      "description": "Gel limpiador espumoso que elimina impurezas sin resecar la piel.",
+      "image": "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&h=400&fit=crop",
+      "stock": 35,
+      "featured": false,
+      "rating": 4.4
+    },
+    {
+      "id": 14,
+      "name": "Pestañas Postizas Volumen",
+      "name": "Pestañas Postizas Volumen Dramático",
+      "price": 9.99,
+      "category": "pestanas",
+      "description": "Pestañas postizas de pelo sintético premium con efecto volumen y naturalidad.",
+      "image": "https://images.unsplash.com/photo-1583001916730-c7a5731f06f2?w=400&h=400&fit=crop",
+      "stock": 50,
+      "featured": true,
+      "rating": 4.5
+    },
+    {
+      "id": 15,
+      "name": "Pegamento Pestañas Profesional",
+      "price": 7.50,
+      "category": "pestanas",
+      "description": "Pegamento de secado rápido y larga duración para pestañas postizas.",
+      "image": "https://images.unsplash.com/photo-1571875257726-55ae07a0e59e?w=400&h=400&fit=crop",
+      "stock": 40,
+      "featured": false,
+      "rating": 4.3
+    },
+    {
+      "id": 16,
+      "name": "Set Extensiones Cabello Clip-in",
+      "price": 39.99,
+      "category": "accesorios",
+      "description": "Set de 7 piezas de extensiones de cabello sintético premium con clips.",
+      "image": "https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=400&h=400&fit=crop",
+      "stock": 10,
+      "featured": true,
+      "rating": 4.7
+    },
+    {
+      "id": 17,
+      "name": "Organizador Maquillaje Acrílico",
+      "price": 28.00,
+      "category": "accesorios",
+      "description": "Organizador transparente de acrílico con múltiples compartimentos.",
+      "image": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=400&fit=crop",
+      "stock": 14,
+      "featured": false,
+      "rating": 4.6
+    },
+    {
+      "id": 18,
+      "name": "Secador Profesional Iónico",
+      "price": 55.00,
+      "category": "cabello",
+      "description": "Secador iónico de 2200W con tecnología de secado rápido y protección del cabello.",
+      "image": "https://images.unsplash.com/photo-1522338242992-e1a54571a9f7?w=400&h=400&fit=crop",
+      "stock": 6,
+      "featured": true,
+      "rating": 4.8
+    }
+  ]
+}
